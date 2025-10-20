@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Pulse</title>
+    <!-- Load Tailwind CSS for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJ8gVzB/S/A90WaeiHBLzX7yK6Rz2nJqY0c2E5/g8T+R/w1r5zM2Yw/rR2+Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Link Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Main Content Container -->
+    <div id="app" class="w-full max-w-lg">
+
+        <!-- Header -->
+        <h1 class="text-4xl font-extrabold text-white text-center mb-6 drop-shadow-lg tracking-wider">
+            <i class="fa-solid fa-cloud-sun-bolt text-purple-400 mr-2"></i> Weather Pulse
+        </h1>
+
+        <!-- Input Section -->
+        <div class="input-group flex space-x-3 mb-8">
+            <input 
+                type="text" 
+                id="city-input" 
+                placeholder="Enter city name or ZIP code" 
+                class="flex-grow p-4 rounded-xl text-lg focus:ring-2 focus:ring-purple-500 focus:outline-none"
+            >
+            <button 
+                id="fetch-button" 
+                class="px-6 py-4 rounded-xl text-white font-semibold shadow-xl hover:shadow-2xl active:scale-95 transition transform"
+            >
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </div>
+
+        <!-- Weather Display Card (Dynamic) -->
+        <div id="weather-card" class="weather-card rounded-2xl p-8 transform hover:scale-[1.01] transition duration-300">
+            
+            <!-- Loading Indicator -->
+            <div id="loading" class="text-center p-4 hidden">
+                <div class="loader"></div>
+                <p class="mt-2 text-sm text-gray-300">Fetching the forecast...</p>
+            </div>
+            
+            <!-- Main Weather Content -->
+            <div id="weather-display" class="hidden">
+                <p class="text-sm font-light text-gray-200 mb-1" id="location"></p>
+                
+                <!-- Temperature & Icon -->
+                <div class="flex items-center justify-between mb-4">
+                    <!-- Current Temperature (The Forecast) -->
+                    <h2 class="text-5xl font-bold" id="temperature"></h2> 
+                    <p class="text-2xl font-semibold" id="icon-display">
+                        <!-- Icon injected by script.js -->
+                    </p>
+                </div>
+                
+                <!-- Weather Description (The Forecast) -->
+                <p class="text-2xl font-semibold capitalize mb-4" id="description"></p>
+
+                <!-- Detailed Metrics Grid: High, Low, Humidity, Feels Like -->
+                <div class="grid grid-cols-2 gap-4 text-sm font-medium border-t border-b border-gray-600/50 py-4" id="metrics-grid">
+                    
+                    <!-- High Temperature -->
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-arrow-up text-red-300"></i>
+                        <span>High: <span id="temp-max" class="font-bold"></span></span>
+                    </div>
+                    
+                    <!-- Low Temperature -->
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-arrow-down text-blue-300"></i>
+                        <span>Low: <span id="temp-min" class="font-bold"></span></span>
+                    </div>
+                    
+                    <!-- Humidity (REQUIRED) -->
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-droplet text-purple-300"></i>
+                        <span>Humidity: <span id="humidity" class="font-bold"></span></span>
+                    </div>
+                    
+                    <!-- Feels Like (Extra Metric) -->
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-temperature-three-quarters text-yellow-300"></i>
+                        <span>Feels Like: <span id="feels-like" class="font-normal"></span></span>
+                    </div>
+                </div>
+
+                <p class="mt-4 text-xs text-gray-400 text-right" id="timestamp"></p>
+            </div>
+
+            <!-- Error Message Box -->
+            <div id="error-message" class="hidden bg-red-800/50 text-red-300 p-4 rounded-xl border border-red-700">
+                <p class="font-semibold mb-1">Error:</p>
+                <p id="error-text"></p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Link the JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>

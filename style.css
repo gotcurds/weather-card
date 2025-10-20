@@ -1,0 +1,95 @@
+/* --- Global & Base Styles --- */
+body {
+    font-family: 'Inter', sans-serif;
+    /* Option B: Deep Purple to Black Gradient for Sci-Fi Look */
+    background: linear-gradient(135deg, #4c1d95 0%, #000000 100%); 
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+/* Base styles for the weather card */
+.weather-card {
+    color: #e5e7eb; /* Light gray text */
+    transition: all 0.5s ease-in-out; /* Smooth transitions for color changes */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); /* Stronger shadow for depth */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle white border */
+}
+
+/* Styling for the input container elements */
+.input-group input {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+}
+.input-group input::placeholder {
+    color: #d1d5db; /* Light gray placeholder */
+}
+.input-group button {
+    background-color: #8b5cf6; /* Main purple button color */
+    transition: background-color 0.2s;
+}
+.input-group button:hover {
+    background-color: #7c3aed;
+}
+
+/* Loading spinner animation */
+.loader {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #8b5cf6; /* Purple top */
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    margin: 10px auto;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* --- Dynamic Card Styles based on Weather Condition --- */
+
+.weather-card.default {
+    /* Fallback style */
+    background: linear-gradient(135deg, #4f46e5, #1f2937); /* Indigo to Dark Gray */
+    border-color: #6366f1;
+}
+
+.weather-card.clear {
+    /* Clear / Sunny: Warm, golden theme */
+    background: linear-gradient(135deg, #f59e0b, #d97706); 
+    border-color: #fbbf24;
+}
+
+.weather-card.clouds {
+    /* Clouds: Cool, muted theme */
+    background: linear-gradient(135deg, #6b7280, #374151); 
+    border-color: #9ca3af;
+}
+
+.weather-card.rain {
+    /* Rain: Deep, wet blue theme */
+    background: linear-gradient(135deg, #4f46e5, #3730a3); 
+    border-color: #6366f1;
+}
+
+.weather-card.snow {
+    /* Snow: Icy, crisp cyan theme */
+    background: linear-gradient(135deg, #06b6d4, #083344); 
+    border-color: #22d3ee;
+}
+
+.weather-card.thunderstorm {
+    /* Thunderstorm: Dramatic, purple theme */
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed); 
+    border-color: #a78bfa;
+}
+
+.weather-card.mist {
+    /* Mist/Haze: Muted, smoky gray */
+    background: linear-gradient(135deg, #4b5563, #1f2937); 
+    border-color: #6b7280;
+}
