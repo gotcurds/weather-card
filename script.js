@@ -1,6 +1,6 @@
 // --- Global Variables and Constants ---
-// IMPORTANT: Replace "YOUR_OPENWEATHERMAP_API_KEY" with your actual key from openweathermap.org.
-const API_KEY = "9002b0bb4628c52aedbf740a35f390db"; 
+// The API_KEY is loaded from the git-ignored config.js file.
+// Make sure config.js is created and contains your OpenWeatherMap API key.
 const BASE_URL = "https://api.openweathermap.org/data/2.5/weather"; 
 
 // Get references to all the important HTML elements
@@ -142,8 +142,10 @@ async function fetchWeather(city) {
         hideAllSections();
         errorDiv.classList.remove('hidden');
         
-        if (API_KEY === "YOUR_OPENWEATHERMAP_API_KEY") {
-            errorText.textContent = "Configuration Error: Please replace the placeholder 'YOUR_OPENWEATHERMAP_API_KEY' in script.js with your actual key.";
+        // Check if the API key is missing from config.js
+        if (typeof API_KEY === 'undefined' || !API_KEY) {
+            errorText.textContent = "Configuration Error: API_KEY is not defined. Please create a config.js file and add your API key.";
+            return; // Stop further execution
         } else {
              // Handle 404 (City not found) errors specifically
             const errorMessage = error.message.includes('city not found') ? 
